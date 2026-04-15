@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumière Aesthetics — Medical Spa</title>
+<link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Nunito+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sage: #9aada4;
+    --sage-dark: #6b8f83;
+    --blush: #e8d5cc;
+    --blush-light: #f5ede8;
+    --white: #fdfcfa;
+    --cream: #f7f4f0;
+    --deep: #2a2f35;
+    --soft: #8a8580;
+    --rose: #c4917a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Nunito Sans', sans-serif; background: var(--white); color: var(--deep); overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 24px 56px; transition: all .4s;
+  }
+  nav.scrolled { background: rgba(253,252,250,.96); backdrop-filter: blur(10px); box-shadow: 0 1px 0 rgba(0,0,0,.03); }
+  .nav-logo { font-family: 'Tenor Sans', serif; font-size: 24px; letter-spacing: 3px; text-transform: uppercase; color: var(--deep); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { font-size: 13px; font-weight: 400; color: var(--soft); text-decoration: none; letter-spacing: .5px; transition: color .3s; }
+  .nav-links a:hover { color: var(--sage-dark); }
+  .nav-cta {
+    padding: 12px 28px; background: var(--sage); color: var(--white);
+    font-size: 13px; font-weight: 500; letter-spacing: .5px;
+    text-decoration: none; border-radius: 40px; transition: all .3s;
+  }
+  .nav-cta:hover { background: var(--sage-dark); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; display: flex; align-items: center;
+    padding: 0 56px; position: relative;
+    background:
+      linear-gradient(160deg, rgba(253,252,250,.92) 0%, rgba(245,237,232,.88) 40%, rgba(247,244,240,.92) 100%),
+      url('https://images.unsplash.com/photo-1560750588-73207b1ef5b8?w=1600&q=80') center/cover no-repeat;
+  }
+  .hero::after {
+    content: ''; position: absolute; top: 0; right: 0;
+    width: 45%; height: 100%;
+    background: linear-gradient(180deg, rgba(154,173,164,.08) 0%, rgba(232,213,204,.15) 100%);
+    clip-path: ellipse(80% 70% at 70% 50%);
+  }
+  .hero-inner { position: relative; z-index: 2; max-width: 640px; }
+  .hero-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 20px; border-radius: 40px;
+    background: rgba(154,173,164,.1);
+    font-size: 12px; font-weight: 500; color: var(--sage-dark);
+    letter-spacing: 1px; text-transform: uppercase;
+    margin-bottom: 28px;
+    opacity: 0; animation: fadeIn .7s .2s forwards;
+  }
+  .hero h1 {
+    font-family: 'Tenor Sans', serif; font-size: 56px;
+    font-weight: 400; line-height: 1.2; letter-spacing: 1px;
+    margin-bottom: 24px;
+    opacity: 0; animation: fadeIn .7s .4s forwards;
+  }
+  .hero h1 .accent { color: var(--sage-dark); }
+  .hero-desc {
+    font-size: 17px; line-height: 1.8; color: var(--soft);
+    margin-bottom: 40px;
+    opacity: 0; animation: fadeIn .7s .6s forwards;
+  }
+  .hero-btns { display: flex; gap: 14px; opacity: 0; animation: fadeIn .7s .8s forwards; }
+  .btn-sage {
+    padding: 16px 36px; background: var(--sage); color: var(--white);
+    border-radius: 40px; font-size: 14px; font-weight: 500;
+    text-decoration: none; transition: all .3s;
+  }
+  .btn-sage:hover { background: var(--sage-dark); transform: translateY(-2px); }
+  .btn-ghost-sage {
+    padding: 16px 36px; border: 1.5px solid var(--sage);
+    color: var(--sage-dark); border-radius: 40px;
+    font-size: 14px; font-weight: 500; text-decoration: none;
+    transition: all .3s;
+  }
+  .btn-ghost-sage:hover { background: rgba(154,173,164,.08); }
+
+  /* TRUST BAR */
+  .trust-bar {
+    display: flex; justify-content: center; gap: 64px;
+    padding: 48px 56px;
+    background: var(--cream);
+  }
+  .trust-item { text-align: center; }
+  .trust-num { font-family: 'Tenor Sans', serif; font-size: 36px; color: var(--sage-dark); }
+  .trust-label { font-size: 12px; color: var(--soft); text-transform: uppercase; letter-spacing: 1.5px; margin-top: 4px; }
+
+  /* SERVICES */
+  .services { padding: 120px 56px; }
+  .sec-center { text-align: center; margin-bottom: 64px; }
+  .sec-label { font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: var(--sage-dark); margin-bottom: 12px; }
+  .sec-title { font-family: 'Tenor Sans', serif; font-size: 42px; letter-spacing: 1px; }
+  .sec-sub { font-size: 15px; color: var(--soft); margin-top: 12px; max-width: 480px; margin-left: auto; margin-right: auto; line-height: 1.7; }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .svc-card {
+    padding: 48px 32px; border-radius: 20px;
+    background: var(--cream); text-align: center;
+    transition: all .4s; cursor: pointer;
+    border: 1px solid transparent;
+  }
+  .svc-card:hover { background: var(--white); border-color: var(--sage); transform: translateY(-4px); box-shadow: 0 12px 36px rgba(154,173,164,.1); }
+  .svc-icon {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: rgba(154,173,164,.12);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; margin: 0 auto 24px;
+  }
+  .svc-card h3 { font-family: 'Tenor Sans', serif; font-size: 20px; letter-spacing: .5px; margin-bottom: 12px; }
+  .svc-card p { font-size: 14px; color: var(--soft); line-height: 1.7; }
+  .svc-link {
+    display: inline-block; margin-top: 20px;
+    font-size: 13px; color: var(--sage-dark); text-decoration: none;
+    font-weight: 500; transition: color .3s;
+  }
+  .svc-link:hover { color: var(--rose); }
+
+  /* PROCESS */
+  .process { padding: 120px 56px; background: var(--blush-light); }
+  .process-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 64px; }
+  .step { text-align: center; }
+  .step-num {
+    font-family: 'Tenor Sans', serif; font-size: 48px;
+    color: rgba(154,173,164,.25); margin-bottom: 16px;
+  }
+  .step h3 { font-family: 'Tenor Sans', serif; font-size: 18px; margin-bottom: 10px; }
+  .step p { font-size: 13px; color: var(--soft); line-height: 1.7; }
+  .step-line {
+    width: 40px; height: 2px; background: var(--sage);
+    margin: 20px auto 0; border-radius: 2px;
+  }
+
+  /* TESTIMONIAL */
+  .testimonial { padding: 120px 56px; text-align: center; }
+  .test-card {
+    max-width: 680px; margin: 48px auto 0;
+    padding: 56px; border-radius: 24px;
+    background: var(--cream);
+  }
+  .test-stars { color: var(--rose); font-size: 18px; margin-bottom: 20px; letter-spacing: 4px; }
+  .test-quote {
+    font-family: 'Tenor Sans', serif; font-size: 22px;
+    font-style: normal; line-height: 1.6; color: var(--deep);
+    margin-bottom: 28px;
+  }
+  .test-author { font-size: 14px; font-weight: 600; }
+  .test-role { font-size: 13px; color: var(--soft); margin-top: 4px; }
+
+  /* CTA */
+  .cta-section {
+    padding: 120px 56px; text-align: center;
+    background: var(--sage-dark); color: var(--white);
+    position: relative; overflow: hidden;
+  }
+  .cta-section::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(255,255,255,.04) 0%, transparent 60%);
+  }
+  .cta-section .sec-label { color: rgba(255,255,255,.5); }
+  .cta-section .sec-title { color: var(--white); font-size: 48px; position: relative; z-index: 1; }
+  .cta-section p {
+    font-size: 16px; color: rgba(255,255,255,.65);
+    margin: 16px auto 40px; max-width: 460px;
+    position: relative; z-index: 1;
+  }
+  .btn-white {
+    padding: 16px 40px; background: var(--white); color: var(--sage-dark);
+    border-radius: 40px; font-size: 14px; font-weight: 600;
+    text-decoration: none; transition: all .3s;
+    position: relative; z-index: 1;
+  }
+  .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+
+  footer {
+    padding: 48px 56px; display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid rgba(0,0,0,.04);
+  }
+  .f-brand { font-family: 'Tenor Sans', serif; font-size: 18px; letter-spacing: 2px; }
+  .f-copy { font-size: 12px; color: var(--soft); }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s, transform .6s; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; } .nav-links { display: none; }
+    .hero { padding: 120px 24px 80px; }
+    .hero h1 { font-size: 36px; }
+    .trust-bar { flex-wrap: wrap; gap: 32px; padding: 36px 24px; }
+    .services, .process, .testimonial, .cta-section { padding: 80px 24px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .cta-section .sec-title { font-size: 32px; }
+    footer { flex-direction: column; gap: 12px; text-align: center; padding: 36px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="mainNav">
+  <div class="nav-logo">Lumière</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">How It Works</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#book">Contact</a></li>
+  </ul>
+  <a href="#book" class="nav-cta">Book Consultation</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-pill">✦ Board-Certified Providers</div>
+    <h1>Reveal Your Most <span class="accent">Radiant</span> Self</h1>
+    <p class="hero-desc">Lumière Aesthetics combines medical expertise with personalized artistry. Every treatment is designed around your unique anatomy, goals, and the results that make you feel confident.</p>
+    <div class="hero-btns">
+      <a href="#book" class="btn-sage">Book a Consultation</a>
+      <a href="#services" class="btn-ghost-sage">Our Treatments</a>
+    </div>
+  </div>
+</section>
+
+<div class="trust-bar reveal">
+  <div class="trust-item"><div class="trust-num">15+</div><div class="trust-label">Years Experience</div></div>
+  <div class="trust-item"><div class="trust-num">8,200</div><div class="trust-label">Treatments Performed</div></div>
+  <div class="trust-item"><div class="trust-num">4.9★</div><div class="trust-label">Patient Rating</div></div>
+  <div class="trust-item"><div class="trust-num">100%</div><div class="trust-label">Board Certified</div></div>
+</div>
+
+<section class="services" id="services">
+  <div class="sec-center reveal">
+    <div class="sec-label">Our Treatments</div>
+    <div class="sec-title">Tailored Aesthetic Services</div>
+    <div class="sec-sub">Science-backed treatments administered by board-certified professionals in a serene, private setting.</div>
+  </div>
+  <div class="services-grid">
+    <div class="svc-card reveal">
+      <div class="svc-icon">💉</div>
+      <h3>Injectables</h3>
+      <p>Botox, dermal fillers, and lip enhancements with a natural-first approach. Subtle refinements that enhance your features.</p>
+      <a href="#" class="svc-link">Learn More →</a>
+    </div>
+    <div class="svc-card reveal">
+      <div class="svc-icon">✨</div>
+      <h3>Laser Treatments</h3>
+      <p>Skin resurfacing, pigment correction, and hair removal using the latest FDA-approved laser technology.</p>
+      <a href="#" class="svc-link">Learn More →</a>
+    </div>
+    <div class="svc-card reveal">
+      <div class="svc-icon">🧬</div>
+      <h3>Skin Rejuvenation</h3>
+      <p>Chemical peels, microneedling, and PRP therapy to restore collagen, clarity, and youthful glow.</p>
+      <a href="#" class="svc-link">Learn More →</a>
+    </div>
+    <div class="svc-card reveal">
+      <div class="svc-icon">💎</div>
+      <h3>Body Contouring</h3>
+      <p>Non-invasive fat reduction, skin tightening, and cellulite treatment for sculpted, natural-looking results.</p>
+      <a href="#" class="svc-link">Learn More →</a>
+    </div>
+    <div class="svc-card reveal">
+      <div class="svc-icon">🌿</div>
+      <h3>IV Therapy</h3>
+      <p>Customized vitamin drips for hydration, energy, immunity, and skin health — delivered in a relaxing lounge.</p>
+      <a href="#" class="svc-link">Learn More →</a>
+    </div>
+    <div class="svc-card reveal">
+      <div class="svc-icon">🪞</div>
+      <h3>Facials & Peels</h3>
+      <p>Medical-grade facials with pharmaceutical actives. Cleanse, correct, and nourish at the cellular level.</p>
+      <a href="#" class="svc-link">Learn More →</a>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="sec-center reveal">
+    <div class="sec-label">How It Works</div>
+    <div class="sec-title">Your Journey With Us</div>
+  </div>
+  <div class="process-steps">
+    <div class="step reveal">
+      <div class="step-num">01</div>
+      <h3>Consultation</h3>
+      <p>A one-on-one meeting to understand your goals, assess your skin, and build a personalized plan.</p>
+      <div class="step-line"></div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">02</div>
+      <h3>Custom Plan</h3>
+      <p>Your provider designs a treatment roadmap tailored to your anatomy, lifestyle, and desired outcomes.</p>
+      <div class="step-line"></div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">03</div>
+      <h3>Treatment</h3>
+      <p>Expert-administered treatments in a calming, private environment — with comfort as a top priority.</p>
+      <div class="step-line"></div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">04</div>
+      <h3>Follow-Up</h3>
+      <p>Ongoing check-ins, adjustments, and maintenance plans to keep your results looking their best.</p>
+      <div class="step-line"></div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonial" id="results">
+  <div class="sec-label reveal">Patient Stories</div>
+  <div class="sec-title reveal">Real Results, Real Confidence</div>
+  <div class="test-card reveal">
+    <div class="test-stars">★ ★ ★ ★ ★</div>
+    <div class="test-quote">"I was nervous about my first treatment, but the team at Lumière made me feel completely at ease. The results were subtle, natural, and exactly what I wanted. I've never felt more like myself."</div>
+    <div class="test-author">Jennifer M.</div>
+    <div class="test-role">Injectables Patient</div>
+  </div>
+</section>
+
+<section class="cta-section" id="book">
+  <div class="sec-label reveal">Get Started</div>
+  <div class="sec-title reveal">Your Transformation Begins Here</div>
+  <p class="reveal">Schedule a complimentary consultation and discover the treatments that are right for you.</p>
+  <a href="#" class="btn-white reveal">Book Your Consultation</a>
+</section>
+
+<footer>
+  <div class="f-brand">Lumière</div>
+  <div class="f-copy">© 2026 Lumière Aesthetics. All rights reserved. | Dallas, TX</div>
+</footer>
+
+<script>
+  window.addEventListener('scroll', () => { document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 60); });
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }}); }, { threshold: 0.15 });
+  reveals.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

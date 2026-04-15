@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hargrove & Associates — Attorneys at Law</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Libre+Franklin:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --gold: #c9a96e;
+    --gold-light: #dfc499;
+    --cream: #f4f0e8;
+    --charcoal: #1e2a3a;
+    --slate: #8a9ab5;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Libre Franklin', sans-serif;
+    background: var(--navy);
+    color: var(--cream);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 24px 60px;
+    background: linear-gradient(180deg, rgba(10,22,40,.95) 0%, transparent 100%);
+    transition: background .4s;
+  }
+  nav.scrolled { background: rgba(10,22,40,.97); backdrop-filter: blur(12px); }
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px; font-weight: 600;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold);
+  }
+  .logo span { color: var(--cream); font-weight: 300; }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    color: var(--cream); text-decoration: none;
+    font-size: 13px; font-weight: 400;
+    letter-spacing: 2px; text-transform: uppercase;
+    position: relative; transition: color .3s;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px; background: var(--gold);
+    transition: width .3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    padding: 10px 28px; border: 1px solid var(--gold);
+    color: var(--gold); font-size: 12px; letter-spacing: 2px;
+    text-transform: uppercase; text-decoration: none;
+    transition: all .3s; font-family: 'Libre Franklin', sans-serif;
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--navy); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh; display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding: 0 60px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(135deg, rgba(10,22,40,.85) 0%, rgba(30,42,58,.78) 50%, rgba(10,22,40,.9) 100%),
+      url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=1600&q=80') center/cover no-repeat;
+  }
+  .hero-lines {
+    position: absolute; inset: 0; opacity: .06;
+    background-image:
+      repeating-linear-gradient(90deg, var(--gold) 0px, var(--gold) 1px, transparent 1px, transparent 120px);
+  }
+  .hero-content { position: relative; max-width: 780px; z-index: 2; }
+  .hero-eyebrow {
+    font-size: 12px; letter-spacing: 5px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 28px;
+    display: flex; align-items: center; gap: 16px;
+    opacity: 0; animation: fadeUp .8s .3s forwards;
+  }
+  .hero-eyebrow::before {
+    content: ''; width: 48px; height: 1px; background: var(--gold);
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 72px; font-weight: 300; line-height: 1.1;
+    color: var(--cream); margin-bottom: 32px;
+    opacity: 0; animation: fadeUp .8s .5s forwards;
+  }
+  .hero h1 em {
+    font-style: italic; color: var(--gold); font-weight: 400;
+  }
+  .hero p {
+    font-size: 17px; line-height: 1.8; color: var(--slate);
+    max-width: 560px; margin-bottom: 48px;
+    opacity: 0; animation: fadeUp .8s .7s forwards;
+  }
+  .hero-actions {
+    display: flex; gap: 20px; align-items: center;
+    opacity: 0; animation: fadeUp .8s .9s forwards;
+  }
+  .btn-primary {
+    padding: 16px 40px; background: var(--gold); color: var(--navy);
+    text-decoration: none; font-size: 13px; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase;
+    transition: all .3s; border: none; cursor: pointer;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-ghost {
+    padding: 16px 40px; background: transparent;
+    border: 1px solid rgba(201,169,110,.4); color: var(--gold);
+    text-decoration: none; font-size: 13px; font-weight: 500;
+    letter-spacing: 2px; text-transform: uppercase;
+    transition: all .3s;
+  }
+  .btn-ghost:hover { border-color: var(--gold); background: rgba(201,169,110,.08); }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    position: absolute; bottom: 0; left: 0; width: 100%;
+    display: flex; border-top: 1px solid rgba(201,169,110,.15);
+    z-index: 2;
+  }
+  .stat {
+    flex: 1; padding: 36px 60px;
+    border-right: 1px solid rgba(201,169,110,.1);
+    opacity: 0; animation: fadeUp .6s forwards;
+  }
+  .stat:nth-child(1) { animation-delay: 1s; }
+  .stat:nth-child(2) { animation-delay: 1.1s; }
+  .stat:nth-child(3) { animation-delay: 1.2s; }
+  .stat:nth-child(4) { animation-delay: 1.3s; }
+  .stat:last-child { border-right: none; }
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px; font-weight: 300; color: var(--gold);
+  }
+  .stat-label {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--slate); margin-top: 4px;
+  }
+
+  /* ── SECTION ── */
+  section { padding: 120px 60px; }
+
+  .section-label {
+    font-size: 11px; letter-spacing: 5px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 20px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .section-label::before {
+    content: ''; width: 32px; height: 1px; background: var(--gold);
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px; font-weight: 300; line-height: 1.2;
+    color: var(--cream); margin-bottom: 20px;
+  }
+  .section-subtitle {
+    font-size: 16px; color: var(--slate); line-height: 1.7;
+    max-width: 560px;
+  }
+
+  /* ── PRACTICE AREAS ── */
+  .practice { background: var(--charcoal); }
+  .practice-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1px; margin-top: 64px;
+    background: rgba(201,169,110,.1);
+  }
+  .practice-card {
+    background: var(--charcoal); padding: 56px 44px;
+    transition: all .4s; position: relative; cursor: pointer;
+  }
+  .practice-card::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 0; height: 3px; background: var(--gold);
+    transition: width .4s;
+  }
+  .practice-card:hover { background: rgba(201,169,110,.04); }
+  .practice-card:hover::before { width: 100%; }
+  .practice-icon {
+    font-size: 28px; color: var(--gold); margin-bottom: 24px;
+    font-family: 'Cormorant Garamond', serif; font-weight: 300;
+    width: 56px; height: 56px;
+    border: 1px solid rgba(201,169,110,.3);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .practice-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px; font-weight: 400; color: var(--cream);
+    margin-bottom: 14px;
+  }
+  .practice-card p {
+    font-size: 14px; color: var(--slate); line-height: 1.7;
+  }
+  .practice-card .card-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-top: 24px; font-size: 12px; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--gold);
+    text-decoration: none; transition: gap .3s;
+  }
+  .practice-card:hover .card-link { gap: 14px; }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; margin-top: 64px; align-items: center;
+  }
+  .about-image {
+    aspect-ratio: 4/5; background: var(--charcoal);
+    position: relative; overflow: hidden;
+  }
+  .about-image::before {
+    content: ''; position: absolute; inset: 0;
+    border: 1px solid rgba(201,169,110,.2);
+    transform: translate(16px, 16px); z-index: 1;
+  }
+  .about-image-inner {
+    width: 100%; height: 100%;
+    background: url('https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=800&q=80') center/cover no-repeat;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .about-image-inner span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 120px; color: rgba(201,169,110,.12); font-weight: 300;
+    display: none;
+  }
+  .about-text blockquote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; font-weight: 300; font-style: italic;
+    color: var(--cream); line-height: 1.5;
+    border-left: 2px solid var(--gold);
+    padding-left: 28px; margin: 36px 0;
+  }
+  .about-text p { font-size: 15px; color: var(--slate); line-height: 1.8; margin-bottom: 20px; }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials { background: var(--charcoal); }
+  .test-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 40px; margin-top: 64px;
+  }
+  .test-card {
+    padding: 48px; background: var(--navy);
+    border: 1px solid rgba(201,169,110,.1);
+    position: relative;
+  }
+  .test-card::before {
+    content: '\201C'; position: absolute; top: 20px; left: 36px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 80px; color: rgba(201,169,110,.15); line-height: 1;
+  }
+  .test-card p {
+    font-size: 16px; font-style: italic; color: var(--cream);
+    line-height: 1.7; margin-bottom: 24px; position: relative; z-index: 1;
+  }
+  .test-author {
+    font-size: 13px; letter-spacing: 1px; color: var(--gold);
+  }
+  .test-role {
+    font-size: 12px; color: var(--slate); margin-top: 4px;
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    text-align: center; padding: 140px 60px;
+    background:
+      radial-gradient(ellipse at center, rgba(201,169,110,.06) 0%, transparent 70%),
+      var(--navy);
+  }
+  .cta-section .section-label { justify-content: center; }
+  .cta-section .section-label::before { display: none; }
+  .cta-section .section-title {
+    font-size: 56px; max-width: 700px; margin: 0 auto 20px;
+  }
+  .cta-section .section-subtitle {
+    max-width: 500px; margin: 0 auto 48px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 60px; border-top: 1px solid rgba(201,169,110,.1);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; color: var(--gold); letter-spacing: 2px;
+  }
+  .footer-text {
+    font-size: 12px; color: var(--slate); letter-spacing: 1px;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity .7s, transform .7s;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    nav { padding: 20px 28px; }
+    .nav-links { display: none; }
+    .hero { padding: 0 28px; }
+    .hero h1 { font-size: 42px; }
+    .stats-bar { flex-wrap: wrap; }
+    .stat { flex: 1 1 50%; padding: 24px 28px; }
+    section { padding: 80px 28px; }
+    .practice-grid { grid-template-columns: 1fr; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .test-grid { grid-template-columns: 1fr; }
+    .cta-section .section-title { font-size: 36px; }
+    footer { flex-direction: column; gap: 16px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="mainNav">
+  <div class="logo">Hargrove <span>& Associates</span></div>
+  <ul class="nav-links">
+    <li><a href="#practice">Practice Areas</a></li>
+    <li><a href="#about">Our Firm</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Free Consultation</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Established 1998 — Dallas, TX</div>
+    <h1>Justice Defined by <em>Integrity</em> & Results</h1>
+    <p>For over two decades, Hargrove & Associates has delivered relentless advocacy for individuals and businesses across Texas. Your case deserves counsel that fights with precision.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Schedule Consultation</a>
+      <a href="#practice" class="btn-ghost">Our Practice</a>
+    </div>
+  </div>
+  <div class="stats-bar">
+    <div class="stat">
+      <div class="stat-number">25+</div>
+      <div class="stat-label">Years of Practice</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">2,400</div>
+      <div class="stat-label">Cases Resolved</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">98%</div>
+      <div class="stat-label">Client Satisfaction</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">$54M</div>
+      <div class="stat-label">Recovered for Clients</div>
+    </div>
+  </div>
+</section>
+
+<section class="practice" id="practice">
+  <div class="section-label reveal">What We Do</div>
+  <div class="section-title reveal">Practice Areas</div>
+  <div class="section-subtitle reveal">Comprehensive legal services built on deep expertise and a personal commitment to every client we represent.</div>
+  <div class="practice-grid reveal">
+    <div class="practice-card">
+      <div class="practice-icon">I</div>
+      <h3>Personal Injury</h3>
+      <p>Aggressive representation for accident victims. We fight for maximum compensation when negligence disrupts your life.</p>
+      <a href="#" class="card-link">Learn More →</a>
+    </div>
+    <div class="practice-card">
+      <div class="practice-icon">II</div>
+      <h3>Business Litigation</h3>
+      <p>Strategic counsel for contract disputes, partnership conflicts, and commercial claims that protect your bottom line.</p>
+      <a href="#" class="card-link">Learn More →</a>
+    </div>
+    <div class="practice-card">
+      <div class="practice-icon">III</div>
+      <h3>Family Law</h3>
+      <p>Compassionate advocacy through custody, divorce, and support matters — protecting what matters most to you.</p>
+      <a href="#" class="card-link">Learn More →</a>
+    </div>
+    <div class="practice-card">
+      <div class="practice-icon">IV</div>
+      <h3>Estate Planning</h3>
+      <p>Wills, trusts, and succession strategies tailored to preserve your legacy and provide peace of mind.</p>
+      <a href="#" class="card-link">Learn More →</a>
+    </div>
+    <div class="practice-card">
+      <div class="practice-icon">V</div>
+      <h3>Criminal Defense</h3>
+      <p>Vigorous defense against state and federal charges. Every client deserves a fearless advocate in the courtroom.</p>
+      <a href="#" class="card-link">Learn More →</a>
+    </div>
+    <div class="practice-card">
+      <div class="practice-icon">VI</div>
+      <h3>Real Estate Law</h3>
+      <p>From closings to disputes, we navigate property transactions and land-use matters with precision.</p>
+      <a href="#" class="card-link">Learn More →</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="about-grid">
+    <div class="about-image reveal">
+      <div class="about-image-inner"><span>H&A</span></div>
+    </div>
+    <div class="about-text reveal">
+      <div class="section-label">Our Story</div>
+      <div class="section-title">A Legacy of Advocacy</div>
+      <p>Founded in 1998 by James R. Hargrove, our firm was built on a single conviction: every person deserves counsel that treats their case as if it were their own.</p>
+      <blockquote>"The law is not abstract — it is the difference between a family kept whole and a life upended. We never forget that."</blockquote>
+      <p>Today, our team of twelve attorneys continues that tradition, combining modern strategy with the values that have anchored our practice for over two decades.</p>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials" id="testimonials">
+  <div class="section-label reveal">Client Stories</div>
+  <div class="section-title reveal">Words from Those We've Served</div>
+  <div class="test-grid">
+    <div class="test-card reveal">
+      <p>After my accident, I didn't know where to turn. The team at Hargrove & Associates handled everything with professionalism and genuine compassion. The settlement exceeded my expectations.</p>
+      <div class="test-author">Margaret L. Collins</div>
+      <div class="test-role">Personal Injury Client</div>
+    </div>
+    <div class="test-card reveal">
+      <p>They resolved a complex partnership dispute that had stalled our business for months. Clear strategy, sharp execution, and they kept us informed at every step.</p>
+      <div class="test-author">David & Rachel Thornton</div>
+      <div class="test-role">Business Litigation Clients</div>
+    </div>
+    <div class="test-card reveal">
+      <p>Going through a custody battle was the hardest thing I've ever done. My attorney was not just skilled — she was kind. I felt heard the entire time.</p>
+      <div class="test-author">Sarah M. Kessler</div>
+      <div class="test-role">Family Law Client</div>
+    </div>
+    <div class="test-card reveal">
+      <p>Our estate plan gave us peace of mind we didn't know we needed. The process was straightforward, and they explained every option without pressure.</p>
+      <div class="test-author">Robert & Linda Hayes</div>
+      <div class="test-role">Estate Planning Clients</div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="contact">
+  <div class="section-label reveal">Get Started</div>
+  <div class="section-title reveal">Your Case Deserves a Conversation</div>
+  <div class="section-subtitle reveal">Schedule a free, confidential consultation. We'll listen, assess your situation, and outline a clear path forward.</div>
+  <a href="#" class="btn-primary reveal">Book Your Consultation</a>
+</section>
+
+<footer>
+  <div class="footer-brand">Hargrove & Associates</div>
+  <div class="footer-text">© 2026 Hargrove & Associates. All rights reserved. | Dallas, TX</div>
+</footer>
+
+<script>
+  // Nav scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 60);
+  });
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }});
+  }, { threshold: 0.15 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

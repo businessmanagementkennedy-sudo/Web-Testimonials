@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRAFT & BLADE — Premium Barbershop</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Source+Serif+4:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #111;
+    --dark: #1a1a1a;
+    --card: #222;
+    --amber: #d4a24e;
+    --amber-light: #e6bc73;
+    --bone: #f0ebe3;
+    --warm: #c5b8a5;
+    --mid-gray: #666;
+    --off-white: #f7f5f2;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Source Serif 4', serif; background: var(--black); color: var(--bone); overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 48px; transition: background .3s;
+  }
+  nav.scrolled { background: rgba(17,17,17,.96); backdrop-filter: blur(8px); }
+  .nav-logo {
+    font-family: 'Oswald', sans-serif; font-size: 24px;
+    font-weight: 600; letter-spacing: 6px; text-transform: uppercase;
+    color: var(--amber);
+  }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a {
+    font-family: 'Oswald', sans-serif; font-size: 13px;
+    font-weight: 400; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--warm); text-decoration: none; transition: color .3s;
+  }
+  .nav-links a:hover { color: var(--amber); }
+  .nav-book {
+    padding: 12px 28px; border: 1px solid var(--amber);
+    color: var(--amber); font-family: 'Oswald', sans-serif;
+    font-size: 13px; letter-spacing: 2px; text-transform: uppercase;
+    text-decoration: none; transition: all .3s;
+  }
+  .nav-book:hover { background: var(--amber); color: var(--black); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    padding: 0 48px; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 50% 40%, rgba(212,162,78,.06) 0%, transparent 50%),
+      linear-gradient(180deg, rgba(17,17,17,.88) 0%, rgba(17,17,17,.82) 100%),
+      url('https://images.unsplash.com/photo-1585747860019-8587a2c09759?w=1600&q=80') center/cover no-repeat;
+  }
+  .hero-ornament {
+    font-family: 'Oswald', sans-serif; font-size: 12px;
+    letter-spacing: 6px; text-transform: uppercase;
+    color: var(--amber); margin-bottom: 32px;
+    display: flex; align-items: center; gap: 20px;
+    opacity: 0; animation: fadeUp .7s .2s forwards;
+    position: relative;
+  }
+  .hero-ornament::before, .hero-ornament::after {
+    content: ''; width: 48px; height: 1px; background: var(--amber);
+  }
+  .hero h1 {
+    font-family: 'Oswald', sans-serif; font-size: clamp(52px, 8vw, 96px);
+    font-weight: 600; letter-spacing: 8px; text-transform: uppercase;
+    line-height: 1.05; margin-bottom: 24px;
+    opacity: 0; animation: fadeUp .7s .4s forwards;
+  }
+  .hero h1 .thin { font-weight: 300; color: var(--warm); }
+  .hero-sub {
+    font-family: 'Source Serif 4', serif; font-size: 18px;
+    font-weight: 300; font-style: italic; color: var(--warm);
+    max-width: 520px; line-height: 1.7; margin-bottom: 48px;
+    opacity: 0; animation: fadeUp .7s .6s forwards;
+  }
+  .hero-cta {
+    display: flex; gap: 16px;
+    opacity: 0; animation: fadeUp .7s .8s forwards;
+  }
+  .btn-amber {
+    padding: 18px 44px; background: var(--amber); color: var(--black);
+    font-family: 'Oswald', sans-serif; font-size: 14px;
+    font-weight: 600; letter-spacing: 3px; text-transform: uppercase;
+    text-decoration: none; transition: all .3s;
+  }
+  .btn-amber:hover { background: var(--amber-light); }
+  .btn-border {
+    padding: 18px 44px; border: 1px solid var(--warm);
+    color: var(--bone); font-family: 'Oswald', sans-serif;
+    font-size: 14px; font-weight: 400; letter-spacing: 3px;
+    text-transform: uppercase; text-decoration: none; transition: all .3s;
+  }
+  .btn-border:hover { border-color: var(--amber); color: var(--amber); }
+
+  /* DIVIDER */
+  .divider {
+    display: flex; align-items: center; justify-content: center;
+    gap: 24px; padding: 48px;
+    border-top: 1px solid rgba(212,162,78,.15);
+    border-bottom: 1px solid rgba(212,162,78,.15);
+  }
+  .divider span {
+    font-family: 'Oswald', sans-serif; font-size: 12px;
+    letter-spacing: 4px; text-transform: uppercase; color: var(--mid-gray);
+  }
+  .divider-dot { width: 6px; height: 6px; background: var(--amber); transform: rotate(45deg); }
+
+  /* SERVICES */
+  .services { padding: 100px 48px; }
+  .sec-header { text-align: center; margin-bottom: 64px; }
+  .sec-label {
+    font-family: 'Oswald', sans-serif; font-size: 12px;
+    letter-spacing: 5px; text-transform: uppercase;
+    color: var(--amber); margin-bottom: 12px;
+  }
+  .sec-title {
+    font-family: 'Oswald', sans-serif; font-size: 44px;
+    font-weight: 500; letter-spacing: 4px; text-transform: uppercase;
+  }
+  .menu-list { max-width: 800px; margin: 0 auto; }
+  .menu-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 24px 0; border-bottom: 1px solid rgba(240,235,227,.08);
+    transition: all .3s;
+  }
+  .menu-row:hover { padding-left: 12px; }
+  .menu-row:hover .mr-name { color: var(--amber); }
+  .mr-name {
+    font-family: 'Oswald', sans-serif; font-size: 20px;
+    font-weight: 400; letter-spacing: 2px; text-transform: uppercase;
+    transition: color .3s;
+  }
+  .mr-desc { font-size: 14px; font-style: italic; color: var(--mid-gray); margin-top: 4px; }
+  .mr-dots { flex: 1; margin: 0 20px; border-bottom: 1px dotted rgba(240,235,227,.15); }
+  .mr-price {
+    font-family: 'Oswald', sans-serif; font-size: 22px;
+    font-weight: 500; color: var(--amber);
+  }
+
+  /* BARBERS */
+  .barbers { padding: 100px 48px; background: var(--dark); }
+  .barbers-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; }
+  .barber-card { text-align: center; }
+  .barber-img {
+    width: 100%; aspect-ratio: 3/4; border-radius: 4px;
+    background-size: cover; background-position: center top;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0; margin-bottom: 20px;
+  }
+  .barber-img.b1 { background-image: url('https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=500&q=80'); }
+  .barber-img.b2 { background-image: url('https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=500&q=80'); }
+  .barber-img.b3 { background-image: url('https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=500&q=80'); }
+  .barber-card h3 {
+    font-family: 'Oswald', sans-serif; font-size: 20px;
+    font-weight: 500; letter-spacing: 2px; text-transform: uppercase;
+  }
+  .barber-role {
+    font-size: 13px; font-style: italic; color: var(--amber); margin-top: 4px;
+  }
+
+  /* TESTIMONIAL */
+  .test-section { padding: 100px 48px; text-align: center; }
+  .test-blockquote {
+    font-family: 'Source Serif 4', serif; font-size: 26px;
+    font-weight: 300; font-style: italic; line-height: 1.6;
+    max-width: 640px; margin: 40px auto 24px;
+    color: var(--bone);
+  }
+  .test-author {
+    font-family: 'Oswald', sans-serif; font-size: 14px;
+    letter-spacing: 2px; text-transform: uppercase; color: var(--amber);
+  }
+
+  /* CTA */
+  .cta-section {
+    padding: 120px 48px; text-align: center;
+    background: linear-gradient(180deg, var(--dark) 0%, var(--black) 100%);
+    position: relative;
+  }
+  .cta-section::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(212,162,78,.05) 0%, transparent 50%);
+  }
+  .cta-section .sec-title { font-size: 52px; position: relative; z-index: 1; }
+  .cta-section p {
+    font-size: 16px; font-style: italic; color: var(--warm);
+    margin: 16px auto 40px; max-width: 440px; position: relative; z-index: 1;
+  }
+  .cta-section .btn-amber { position: relative; z-index: 1; }
+
+  footer {
+    padding: 48px; border-top: 1px solid rgba(212,162,78,.1);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .f-brand { font-family: 'Oswald', sans-serif; font-size: 16px; letter-spacing: 4px; color: var(--amber); }
+  .f-copy { font-size: 12px; color: var(--mid-gray); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s, transform .6s; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; } .nav-links { display: none; }
+    .hero { padding: 0 24px; }
+    .services, .barbers, .test-section, .cta-section { padding: 80px 24px; }
+    .barbers-grid { grid-template-columns: 1fr; }
+    .cta-section .sec-title { font-size: 36px; }
+    footer { flex-direction: column; gap: 12px; text-align: center; padding: 32px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="mainNav">
+  <div class="nav-logo">Craft & Blade</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#barbers">Barbers</a></li>
+    <li><a href="#book">Location</a></li>
+  </ul>
+  <a href="#book" class="nav-book">Book Now</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-ornament">Est. 2019</div>
+  <h1>Craft <span class="thin">&</span><br>Blade</h1>
+  <p class="hero-sub">A premium barbershop experience where tradition meets modern precision. Sharp cuts, clean fades, and old-school hospitality — no appointments wasted.</p>
+  <div class="hero-cta">
+    <a href="#book" class="btn-amber">Book Appointment</a>
+    <a href="#services" class="btn-border">View Services</a>
+  </div>
+</section>
+
+<div class="divider">
+  <span>Walk-Ins Welcome</span>
+  <div class="divider-dot"></div>
+  <span>Open 7 Days</span>
+  <div class="divider-dot"></div>
+  <span>Premium Products</span>
+</div>
+
+<section class="services" id="services">
+  <div class="sec-header reveal">
+    <div class="sec-label">Services & Pricing</div>
+    <div class="sec-title">The Menu</div>
+  </div>
+  <div class="menu-list">
+    <div class="menu-row reveal">
+      <div><div class="mr-name">Classic Haircut</div><div class="mr-desc">Precision cut, hot towel, styled to finish</div></div>
+      <div class="mr-dots"></div><div class="mr-price">$35</div>
+    </div>
+    <div class="menu-row reveal">
+      <div><div class="mr-name">Fade & Design</div><div class="mr-desc">Skin fade, taper, or custom line work</div></div>
+      <div class="mr-dots"></div><div class="mr-price">$45</div>
+    </div>
+    <div class="menu-row reveal">
+      <div><div class="mr-name">Beard Sculpt</div><div class="mr-desc">Shape, line-up, hot towel, beard oil</div></div>
+      <div class="mr-dots"></div><div class="mr-price">$25</div>
+    </div>
+    <div class="menu-row reveal">
+      <div><div class="mr-name">The Full Service</div><div class="mr-desc">Haircut + beard sculpt + hot towel ritual</div></div>
+      <div class="mr-dots"></div><div class="mr-price">$55</div>
+    </div>
+    <div class="menu-row reveal">
+      <div><div class="mr-name">Straight Razor Shave</div><div class="mr-desc">Traditional lather, straight blade, aftershave</div></div>
+      <div class="mr-dots"></div><div class="mr-price">$40</div>
+    </div>
+    <div class="menu-row reveal">
+      <div><div class="mr-name">Kid's Cut</div><div class="mr-desc">Ages 12 & under — same precision, less fuss</div></div>
+      <div class="mr-dots"></div><div class="mr-price">$25</div>
+    </div>
+  </div>
+</section>
+
+<section class="barbers" id="barbers">
+  <div class="sec-header reveal">
+    <div class="sec-label">The Team</div>
+    <div class="sec-title">Meet Your Barbers</div>
+  </div>
+  <div class="barbers-grid">
+    <div class="barber-card reveal">
+      <div class="barber-img b1"></div>
+      <h3>Marcus Webb</h3>
+      <div class="barber-role">Owner & Master Barber</div>
+    </div>
+    <div class="barber-card reveal">
+      <div class="barber-img b2"></div>
+      <h3>Deon Carter</h3>
+      <div class="barber-role">Senior Barber — Fades Specialist</div>
+    </div>
+    <div class="barber-card reveal">
+      <div class="barber-img b3"></div>
+      <h3>Alex Ruiz</h3>
+      <div class="barber-role">Barber — Razor & Detail Work</div>
+    </div>
+  </div>
+</section>
+
+<section class="test-section">
+  <div class="sec-label reveal">What Clients Say</div>
+  <div class="test-blockquote reveal">"Best barbershop I've been to — and I've been to a lot. Marcus and his crew are legit artists. Clean shop, great music, and I've never left without looking sharp."</div>
+  <div class="test-author reveal">— Tyler R.</div>
+</section>
+
+<section class="cta-section" id="book">
+  <div class="sec-label reveal">Visit Us</div>
+  <div class="sec-title reveal">Your Chair Is Waiting</div>
+  <p class="reveal">Book online or walk in. Either way, you're leaving looking better than when you came in.</p>
+  <a href="#" class="btn-amber reveal">Book Your Appointment</a>
+</section>
+
+<footer>
+  <div class="f-brand">Craft & Blade</div>
+  <div class="f-copy">© 2026 Craft & Blade Barbershop. Dallas, TX. All rights reserved.</div>
+</footer>
+
+<script>
+  window.addEventListener('scroll', () => { document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 60); });
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }}); }, { threshold: 0.15 });
+  reveals.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

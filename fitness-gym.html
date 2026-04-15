@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IRONPULSE — Performance Training</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --dark: #141414;
+    --card: #1a1a1a;
+    --neon: #c5f52a;
+    --neon-dim: rgba(197,245,42,.15);
+    --white: #f5f5f5;
+    --gray: #777;
+    --mid: #333;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Outfit', sans-serif; background: var(--black); color: var(--white); overflow-x: hidden; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 48px;
+    background: transparent; transition: background .3s;
+  }
+  nav.scrolled { background: rgba(10,10,10,.95); backdrop-filter: blur(8px); }
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px; letter-spacing: 4px; color: var(--white);
+  }
+  .logo span { color: var(--neon); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: var(--gray); text-decoration: none;
+    font-size: 13px; font-weight: 500; letter-spacing: 1px;
+    text-transform: uppercase; transition: color .3s;
+  }
+  .nav-links a:hover { color: var(--neon); }
+  .nav-cta {
+    padding: 12px 28px; background: var(--neon); color: var(--black);
+    font-weight: 600; font-size: 13px; letter-spacing: 1px;
+    text-transform: uppercase; text-decoration: none;
+    border-radius: 4px; transition: all .3s;
+  }
+  .nav-cta:hover { box-shadow: 0 0 20px rgba(197,245,42,.4); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh; display: flex; align-items: center;
+    padding: 0 48px; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 30% 60%, rgba(197,245,42,.04) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 30%, rgba(197,245,42,.03) 0%, transparent 40%),
+      linear-gradient(180deg, rgba(10,10,10,.92) 0%, rgba(10,10,10,.85) 100%),
+      url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600&q=80') center/cover no-repeat;
+  }
+  .hero-grid-lines {
+    position: absolute; inset: 0; opacity: .03;
+    background-image:
+      linear-gradient(var(--neon) 1px, transparent 1px),
+      linear-gradient(90deg, var(--neon) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+  .hero-content { position: relative; z-index: 2; width: 100%; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 8px 16px; border: 1px solid var(--mid);
+    border-radius: 4px; font-size: 12px; font-weight: 500;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: var(--neon); margin-bottom: 32px;
+    opacity: 0; animation: slideUp .6s .2s forwards;
+  }
+  .hero-tag .pulse {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--neon); animation: pulse 2s infinite;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 10vw, 140px);
+    line-height: .9; letter-spacing: 2px;
+    margin-bottom: 28px;
+    opacity: 0; animation: slideUp .6s .4s forwards;
+  }
+  .hero h1 .highlight {
+    -webkit-text-stroke: 2px var(--neon);
+    color: transparent;
+  }
+  .hero-sub {
+    font-size: 18px; font-weight: 300; color: var(--gray);
+    max-width: 520px; line-height: 1.7; margin-bottom: 48px;
+    opacity: 0; animation: slideUp .6s .6s forwards;
+  }
+  .hero-actions {
+    display: flex; gap: 16px; align-items: center;
+    opacity: 0; animation: slideUp .6s .8s forwards;
+  }
+  .btn-neon {
+    padding: 18px 44px; background: var(--neon); color: var(--black);
+    font-weight: 700; font-size: 14px; letter-spacing: 1.5px;
+    text-transform: uppercase; text-decoration: none;
+    border-radius: 4px; transition: all .3s;
+  }
+  .btn-neon:hover { box-shadow: 0 0 30px rgba(197,245,42,.35); }
+  .btn-dark {
+    padding: 18px 44px; border: 1px solid var(--mid);
+    color: var(--white); font-weight: 500; font-size: 14px;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    text-decoration: none; border-radius: 4px; transition: all .3s;
+  }
+  .btn-dark:hover { border-color: var(--neon); color: var(--neon); }
+
+  /* ── STATS ── */
+  .stats-strip {
+    display: flex; border-top: 1px solid var(--mid);
+    border-bottom: 1px solid var(--mid);
+  }
+  .ss-item {
+    flex: 1; padding: 48px; text-align: center;
+    border-right: 1px solid var(--mid);
+  }
+  .ss-item:last-child { border-right: none; }
+  .ss-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 56px; color: var(--neon);
+  }
+  .ss-label {
+    font-size: 12px; text-transform: uppercase;
+    letter-spacing: 2px; color: var(--gray); margin-top: 4px;
+  }
+
+  /* ── PROGRAMS ── */
+  .programs { padding: 120px 48px; }
+  .programs .sec-head {
+    display: flex; justify-content: space-between;
+    align-items: flex-end; margin-bottom: 56px;
+  }
+  .sec-label {
+    font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--neon); margin-bottom: 12px;
+  }
+  .sec-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 56px; letter-spacing: 2px; line-height: 1;
+  }
+  .programs-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+  }
+  .prog-card {
+    background: var(--card); border-radius: 8px;
+    padding: 40px 28px; position: relative;
+    overflow: hidden; transition: all .3s; cursor: pointer;
+    border: 1px solid transparent;
+  }
+  .prog-card:hover { border-color: var(--neon); transform: translateY(-4px); }
+  .prog-card::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: linear-gradient(90deg, var(--neon), transparent);
+    opacity: 0; transition: opacity .3s;
+  }
+  .prog-card:hover::before { opacity: 1; }
+  .prog-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px; color: rgba(197,245,42,.08);
+    position: absolute; top: 12px; right: 16px;
+  }
+  .prog-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px; letter-spacing: 1px; margin-bottom: 12px;
+    position: relative;
+  }
+  .prog-card p {
+    font-size: 14px; color: var(--gray); line-height: 1.6;
+    position: relative;
+  }
+  .prog-tag {
+    display: inline-block; margin-top: 20px;
+    padding: 6px 14px; border-radius: 4px;
+    background: var(--neon-dim); color: var(--neon);
+    font-size: 11px; font-weight: 600; letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* ── COACHES ── */
+  .coaches { padding: 120px 48px; background: var(--dark); }
+  .coaches-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px; margin-top: 56px;
+  }
+  .coach-card {
+    border-radius: 8px; overflow: hidden;
+    background: var(--card); transition: transform .3s;
+  }
+  .coach-card:hover { transform: translateY(-4px); }
+  .coach-img {
+    height: 280px;
+    background: linear-gradient(135deg, var(--card) 0%, rgba(197,245,42,.05) 100%);
+    background-size: cover; background-position: center top;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0;
+  }
+  .coach-img.c1 { background-image: url('https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=500&q=80'); }
+  .coach-img.c2 { background-image: url('https://images.unsplash.com/photo-1609899464726-209befb4d060?w=500&q=80'); }
+  .coach-img.c3 { background-image: url('https://images.unsplash.com/photo-1518611012118-696072aa579a?w=500&q=80'); }
+  .coach-info { padding: 28px; }
+  .coach-info h3 { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+  .coach-info .coach-role {
+    font-size: 12px; color: var(--neon); text-transform: uppercase;
+    letter-spacing: 1.5px; margin-bottom: 12px;
+  }
+  .coach-info p { font-size: 13px; color: var(--gray); line-height: 1.6; }
+
+  /* ── SCHEDULE ── */
+  .schedule { padding: 120px 48px; }
+  .schedule-table {
+    width: 100%; margin-top: 56px;
+    border-collapse: collapse;
+  }
+  .schedule-table th {
+    font-size: 12px; text-transform: uppercase; letter-spacing: 2px;
+    color: var(--neon); padding: 16px 20px; text-align: left;
+    border-bottom: 1px solid var(--mid);
+  }
+  .schedule-table td {
+    padding: 20px; border-bottom: 1px solid rgba(255,255,255,.04);
+    font-size: 14px; color: var(--gray);
+  }
+  .schedule-table tr:hover td { color: var(--white); background: rgba(197,245,42,.02); }
+  .schedule-table .class-name { color: var(--white); font-weight: 500; }
+
+  /* ── CTA ── */
+  .cta-section {
+    padding: 140px 48px; text-align: center;
+    position: relative; overflow: hidden;
+    background: var(--dark);
+  }
+  .cta-section::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(197,245,42,.06) 0%, transparent 60%);
+  }
+  .cta-section .sec-title { font-size: 72px; position: relative; z-index: 1; }
+  .cta-section .sec-title .highlight {
+    -webkit-text-stroke: 2px var(--neon); color: transparent;
+  }
+  .cta-section p {
+    font-size: 16px; color: var(--gray); margin: 16px auto 40px;
+    max-width: 480px; position: relative; z-index: 1;
+  }
+  .cta-section .btn-neon { position: relative; z-index: 1; }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 48px; border-top: 1px solid var(--mid);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .f-logo { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 3px; }
+  .f-logo span { color: var(--neon); }
+  .f-copy { font-size: 12px; color: var(--gray); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .4; }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity .6s, transform .6s;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 0 24px; }
+    .stats-strip { flex-wrap: wrap; }
+    .ss-item { flex: 1 1 50%; padding: 32px 24px; }
+    .programs { padding: 80px 24px; }
+    .programs-grid { grid-template-columns: 1fr 1fr; }
+    .coaches { padding: 80px 24px; }
+    .coaches-grid { grid-template-columns: 1fr; }
+    .schedule { padding: 80px 24px; }
+    .schedule-table { font-size: 13px; }
+    .cta-section { padding: 80px 24px; }
+    .cta-section .sec-title { font-size: 48px; }
+    footer { flex-direction: column; gap: 12px; text-align: center; padding: 32px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="mainNav">
+  <div class="logo">IRON<span>PULSE</span></div>
+  <ul class="nav-links">
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#coaches">Coaches</a></li>
+    <li><a href="#schedule">Schedule</a></li>
+    <li><a href="#join">Pricing</a></li>
+  </ul>
+  <a href="#join" class="nav-cta">Start Free Trial</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-grid-lines"></div>
+  <div class="hero-content">
+    <div class="hero-tag"><div class="pulse"></div>Now Open — Dallas, TX</div>
+    <h1>TRAIN<br><span class="highlight">WITHOUT</span><br>LIMITS</h1>
+    <p class="hero-sub">Performance-driven training for every level. Expert coaching, cutting-edge equipment, and a community that pushes you past what you thought was possible.</p>
+    <div class="hero-actions">
+      <a href="#join" class="btn-neon">Start Free Trial</a>
+      <a href="#programs" class="btn-dark">View Programs</a>
+    </div>
+  </div>
+</section>
+
+<div class="stats-strip reveal">
+  <div class="ss-item"><div class="ss-num">12K+</div><div class="ss-label">Members Strong</div></div>
+  <div class="ss-item"><div class="ss-num">85+</div><div class="ss-label">Weekly Classes</div></div>
+  <div class="ss-item"><div class="ss-num">24/7</div><div class="ss-label">Open Access</div></div>
+  <div class="ss-item"><div class="ss-num">14</div><div class="ss-label">Expert Coaches</div></div>
+</div>
+
+<section class="programs" id="programs">
+  <div class="sec-head reveal">
+    <div>
+      <div class="sec-label">Programs</div>
+      <div class="sec-title">FIND YOUR GRIND</div>
+    </div>
+  </div>
+  <div class="programs-grid">
+    <div class="prog-card reveal">
+      <div class="prog-num">01</div>
+      <h3>STRENGTH</h3>
+      <p>Powerlifting, Olympic lifts, and progressive overload programs built for raw strength gains.</p>
+      <div class="prog-tag">All Levels</div>
+    </div>
+    <div class="prog-card reveal">
+      <div class="prog-num">02</div>
+      <h3>HIIT BURN</h3>
+      <p>High-intensity interval training designed to torch calories and boost metabolic conditioning.</p>
+      <div class="prog-tag">Intermediate</div>
+    </div>
+    <div class="prog-card reveal">
+      <div class="prog-num">03</div>
+      <h3>MOBILITY</h3>
+      <p>Flexibility, recovery, and movement quality. The foundation that makes everything else possible.</p>
+      <div class="prog-tag">All Levels</div>
+    </div>
+    <div class="prog-card reveal">
+      <div class="prog-num">04</div>
+      <h3>FIGHT FIT</h3>
+      <p>Boxing, kickboxing, and combat conditioning. Train like a fighter, think like a champion.</p>
+      <div class="prog-tag">Advanced</div>
+    </div>
+  </div>
+</section>
+
+<section class="coaches" id="coaches">
+  <div class="sec-label reveal">The Team</div>
+  <div class="sec-title reveal">YOUR COACHES</div>
+  <div class="coaches-grid">
+    <div class="coach-card reveal">
+      <div class="coach-img c1"></div>
+      <div class="coach-info">
+        <h3>Marcus Reed</h3>
+        <div class="coach-role">Head Strength Coach</div>
+        <p>NSCA-CSCS certified. 12 years coaching competitive athletes and everyday champions.</p>
+      </div>
+    </div>
+    <div class="coach-card reveal">
+      <div class="coach-img c2"></div>
+      <div class="coach-info">
+        <h3>Alina Torres</h3>
+        <div class="coach-role">HIIT & Combat Lead</div>
+        <p>Former amateur boxer. Specializes in metabolic conditioning and mental toughness training.</p>
+      </div>
+    </div>
+    <div class="coach-card reveal">
+      <div class="coach-img c3"></div>
+      <div class="coach-info">
+        <h3>Jordan Kim</h3>
+        <div class="coach-role">Mobility & Recovery</div>
+        <p>RYT-500 certified. Bridges the gap between high performance and sustainable movement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="schedule" id="schedule">
+  <div class="sec-label reveal">Weekly</div>
+  <div class="sec-title reveal">CLASS SCHEDULE</div>
+  <table class="schedule-table reveal">
+    <thead>
+      <tr><th>Time</th><th>Monday</th><th>Tuesday</th><th>Wednesday</th><th>Thursday</th><th>Friday</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>6:00 AM</td><td class="class-name">Strength</td><td class="class-name">HIIT Burn</td><td class="class-name">Strength</td><td class="class-name">Fight Fit</td><td class="class-name">Strength</td></tr>
+      <tr><td>8:00 AM</td><td class="class-name">Mobility</td><td class="class-name">Strength</td><td class="class-name">HIIT Burn</td><td class="class-name">Mobility</td><td class="class-name">HIIT Burn</td></tr>
+      <tr><td>12:00 PM</td><td class="class-name">HIIT Burn</td><td class="class-name">Fight Fit</td><td class="class-name">Mobility</td><td class="class-name">HIIT Burn</td><td class="class-name">Fight Fit</td></tr>
+      <tr><td>5:30 PM</td><td class="class-name">Fight Fit</td><td class="class-name">Strength</td><td class="class-name">Fight Fit</td><td class="class-name">Strength</td><td class="class-name">Mobility</td></tr>
+      <tr><td>7:00 PM</td><td class="class-name">Open Gym</td><td class="class-name">Open Gym</td><td class="class-name">Open Gym</td><td class="class-name">Open Gym</td><td class="class-name">Open Gym</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="cta-section" id="join">
+  <div class="sec-label reveal">Join Us</div>
+  <div class="sec-title reveal">YOUR FIRST <span class="highlight">WEEK</span> IS FREE</div>
+  <p class="reveal">No commitment. No gimmicks. Just show up, train hard, and see why thousands choose IRONPULSE.</p>
+  <a href="#" class="btn-neon reveal">Claim Free Trial</a>
+</section>
+
+<footer>
+  <div class="f-logo">IRON<span>PULSE</span></div>
+  <div class="f-copy">© 2026 IRONPULSE Performance Training. All rights reserved.</div>
+</footer>
+
+<script>
+  window.addEventListener('scroll', () => {
+    document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 60);
+  });
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }});
+  }, { threshold: 0.12 });
+  reveals.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

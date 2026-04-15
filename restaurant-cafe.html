@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ember & Vine — Farm to Table Kitchen</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --olive: #5c6b4f;
+    --olive-dark: #3d4a33;
+    --terracotta: #c2703e;
+    --terracotta-light: #d4915f;
+    --sand: #f5efe6;
+    --linen: #ebe3d5;
+    --espresso: #2c1e13;
+    --warm-gray: #a09585;
+    --cream: #faf7f2;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--espresso);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 24px 56px;
+    background: transparent;
+    transition: all .4s;
+  }
+  nav.scrolled {
+    background: rgba(250,247,242,.96);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 1px 0 rgba(44,30,19,.06);
+  }
+  .logo-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px; font-weight: 500; color: var(--espresso);
+  }
+  .logo-mark em { font-style: italic; color: var(--terracotta); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    font-size: 14px; font-weight: 400; color: var(--espresso);
+    text-decoration: none; transition: color .3s;
+  }
+  .nav-links a:hover { color: var(--terracotta); }
+  .nav-reserve {
+    padding: 12px 32px; background: var(--terracotta);
+    color: var(--cream); font-size: 13px; font-weight: 500;
+    letter-spacing: 1px; text-decoration: none; border-radius: 40px;
+    transition: all .3s; border: none; cursor: pointer;
+  }
+  .nav-reserve:hover { background: var(--terracotta-light); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh; display: flex; align-items: center;
+    padding: 0 56px;
+    background:
+      radial-gradient(ellipse at 80% 50%, rgba(194,112,62,.06) 0%, transparent 50%),
+      var(--cream);
+    position: relative;
+  }
+  .hero-layout {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center; width: 100%;
+  }
+  .hero-text { max-width: 560px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 18px; border-radius: 40px;
+    background: rgba(92,107,79,.08);
+    font-size: 12px; font-weight: 500; color: var(--olive);
+    letter-spacing: 1.5px; text-transform: uppercase;
+    margin-bottom: 28px;
+    opacity: 0; animation: fadeIn .7s .2s forwards;
+  }
+  .hero-badge::before {
+    content: ''; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--olive);
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 64px; font-weight: 400; line-height: 1.15;
+    color: var(--espresso); margin-bottom: 24px;
+    opacity: 0; animation: fadeIn .7s .4s forwards;
+  }
+  .hero h1 .script {
+    font-style: italic; color: var(--terracotta); display: block;
+    font-size: 68px;
+  }
+  .hero-desc {
+    font-size: 17px; line-height: 1.75; color: var(--warm-gray);
+    margin-bottom: 40px;
+    opacity: 0; animation: fadeIn .7s .6s forwards;
+  }
+  .hero-btns {
+    display: flex; gap: 16px; align-items: center;
+    opacity: 0; animation: fadeIn .7s .8s forwards;
+  }
+  .btn-fill {
+    padding: 16px 36px; background: var(--terracotta);
+    color: var(--cream); border-radius: 40px;
+    font-size: 14px; font-weight: 500; text-decoration: none;
+    transition: all .3s;
+  }
+  .btn-fill:hover { background: var(--terracotta-light); transform: translateY(-2px); }
+  .btn-outline {
+    padding: 16px 36px; background: transparent;
+    border: 1.5px solid var(--espresso); color: var(--espresso);
+    border-radius: 40px;
+    font-size: 14px; font-weight: 500; text-decoration: none;
+    transition: all .3s;
+  }
+  .btn-outline:hover { background: var(--espresso); color: var(--cream); }
+
+  /* Hero image placeholder */
+  .hero-visual {
+    position: relative;
+    opacity: 0; animation: fadeIn .7s .5s forwards;
+  }
+  .hero-img-main {
+    width: 100%; aspect-ratio: 3/4;
+    background: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&q=90') center/cover no-repeat;
+    border-radius: 240px 240px 24px 24px;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; position: relative;
+  }
+  .hero-img-main::after {
+    content: ''; display: none;
+  }
+  .hero-float-card {
+    position: absolute; bottom: 40px; left: -40px;
+    background: white; padding: 20px 28px;
+    border-radius: 16px;
+    box-shadow: 0 12px 40px rgba(44,30,19,.08);
+  }
+  .hero-float-card .hfc-label {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px;
+    color: var(--warm-gray); margin-bottom: 6px;
+  }
+  .hero-float-card .hfc-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; color: var(--espresso);
+  }
+  .hero-float-card .hfc-stars { color: var(--terracotta); font-size: 14px; margin-top: 4px; }
+
+  /* ── FEATURES ── */
+  .features {
+    padding: 100px 56px;
+    background: var(--linen);
+  }
+  .features-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 48px;
+  }
+  .feat-card {
+    background: var(--cream); border-radius: 20px;
+    padding: 44px 36px; transition: transform .3s;
+  }
+  .feat-card:hover { transform: translateY(-4px); }
+  .feat-emoji { font-size: 36px; margin-bottom: 20px; }
+  .feat-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; margin-bottom: 12px;
+  }
+  .feat-card p { font-size: 14px; line-height: 1.7; color: var(--warm-gray); }
+
+  /* ── MENU PREVIEW ── */
+  .menu-section {
+    padding: 120px 56px; text-align: center;
+  }
+  .menu-section .section-label {
+    font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--olive); margin-bottom: 16px;
+  }
+  .menu-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px; font-weight: 400; margin-bottom: 12px;
+  }
+  .menu-section h2 em { font-style: italic; color: var(--terracotta); }
+  .menu-section .menu-sub {
+    font-size: 16px; color: var(--warm-gray); margin-bottom: 60px;
+  }
+  .menu-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 24px 80px; max-width: 900px; margin: 0 auto; text-align: left;
+  }
+  .menu-item {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(44,30,19,.08);
+  }
+  .mi-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+  }
+  .mi-desc { font-size: 13px; color: var(--warm-gray); margin-top: 4px; }
+  .mi-price {
+    font-size: 16px; font-weight: 500; color: var(--terracotta);
+    white-space: nowrap; margin-left: 20px;
+  }
+
+  /* ── GALLERY ── */
+  .gallery {
+    padding: 0 56px 120px;
+  }
+  .gallery-row {
+    display: grid; grid-template-columns: 2fr 1fr 1fr;
+    gap: 16px; height: 360px;
+  }
+  .gallery-item {
+    border-radius: 16px; overflow: hidden;
+    background: var(--linen);
+    background-size: cover; background-position: center;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0;
+    transition: filter .3s, transform .3s;
+  }
+  .gallery-item:hover { filter: grayscale(0); transform: scale(1.02); }
+  .gallery-item:nth-child(1) { background-image: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80'); }
+  .gallery-item:nth-child(2) { background-image: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80'); }
+  .gallery-item:nth-child(3) { background-image: url('https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=600&q=80'); }
+
+  /* ── RESERVATION CTA ── */
+  .reserve-cta {
+    padding: 120px 56px; text-align: center;
+    background:
+      linear-gradient(135deg, var(--espresso) 0%, #3e2c1e 100%);
+    color: var(--cream);
+    position: relative; overflow: hidden;
+  }
+  .reserve-cta::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(194,112,62,.15) 0%, transparent 60%);
+  }
+  .reserve-cta .inner { position: relative; z-index: 1; }
+  .reserve-cta h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px; font-weight: 400; margin-bottom: 16px;
+  }
+  .reserve-cta h2 em { font-style: italic; color: var(--terracotta-light); }
+  .reserve-cta p {
+    font-size: 16px; color: rgba(250,247,242,.6);
+    margin-bottom: 40px; max-width: 480px; margin-left: auto; margin-right: auto;
+  }
+  .reserve-cta .btn-fill { font-size: 15px; padding: 18px 44px; }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 48px 56px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: var(--cream);
+    border-top: 1px solid rgba(44,30,19,.06);
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+  }
+  .footer-logo em { font-style: italic; color: var(--terracotta); }
+  .footer-info {
+    font-size: 13px; color: var(--warm-gray);
+    text-align: right;
+  }
+  .footer-info a { color: var(--terracotta); text-decoration: none; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity .6s, transform .6s;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 120px 24px 60px; }
+    .hero-layout { grid-template-columns: 1fr; gap: 48px; }
+    .hero h1 { font-size: 40px; }
+    .hero h1 .script { font-size: 44px; }
+    .features { padding: 80px 24px; }
+    .features-grid { grid-template-columns: 1fr; }
+    .menu-section { padding: 80px 24px; }
+    .menu-grid { grid-template-columns: 1fr; }
+    .gallery { padding: 0 24px 80px; }
+    .gallery-row { grid-template-columns: 1fr; height: auto; }
+    .gallery-item { height: 200px; }
+    .reserve-cta { padding: 80px 24px; }
+    .reserve-cta h2 { font-size: 36px; }
+    footer { flex-direction: column; gap: 16px; text-align: center; padding: 40px 24px; }
+    .footer-info { text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="mainNav">
+  <div class="logo-mark">Ember <em>&</em> Vine</div>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#story">Our Story</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#reserve">Private Events</a></li>
+  </ul>
+  <a href="#reserve" class="nav-reserve">Reserve a Table</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-layout">
+    <div class="hero-text">
+      <div class="hero-badge">Now Open — Dallas, TX</div>
+      <h1>Where Every Plate Tells <span class="script">a Story</span></h1>
+      <p class="hero-desc">Seasonal, locally sourced cuisine crafted with intention. Every ingredient traced to the hands that grew it, every dish a celebration of North Texas's finest farms and producers.</p>
+      <div class="hero-btns">
+        <a href="#reserve" class="btn-fill">Make a Reservation</a>
+        <a href="#menu" class="btn-outline">View Menu</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-img-main"></div>
+      <div class="hero-float-card">
+        <div class="hfc-label">Google Reviews</div>
+        <div class="hfc-value">4.9 Rating</div>
+        <div class="hfc-stars">★★★★★ <span style="color:var(--warm-gray); font-size:12px;">(312 reviews)</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="features-grid">
+    <div class="feat-card reveal">
+      <div class="feat-emoji">🌿</div>
+      <h3>Farm Partnerships</h3>
+      <p>Direct relationships with 14 local farms within 60 miles. Our menu changes with the seasons because our ingredients do.</p>
+    </div>
+    <div class="feat-card reveal">
+      <div class="feat-emoji">🔥</div>
+      <h3>Wood-Fired Kitchen</h3>
+      <p>Everything passes through our hand-built wood-fire oven and open hearth — the smoke, the char, the soul of the dish.</p>
+    </div>
+    <div class="feat-card reveal">
+      <div class="feat-emoji">🍷</div>
+      <h3>Curated Wine & Spirits</h3>
+      <p>A thoughtfully selected list of natural wines, craft cocktails, and Texas-sourced spirits that complement every course.</p>
+    </div>
+  </div>
+</section>
+
+<section class="menu-section" id="menu">
+  <div class="section-label reveal">The Menu</div>
+  <h2 class="reveal">Seasonal <em>Signatures</em></h2>
+  <p class="menu-sub reveal">Spring 2026 — Updated weekly based on availability</p>
+  <div class="menu-grid">
+    <div class="menu-item reveal">
+      <div>
+        <div class="mi-name">Heritage Beet Tartare</div>
+        <div class="mi-desc">Pickled mustard seed, rye crumble, crème fraîche</div>
+      </div>
+      <div class="mi-price">$16</div>
+    </div>
+    <div class="menu-item reveal">
+      <div>
+        <div class="mi-name">Spring Pea Agnolotti</div>
+        <div class="mi-desc">Brown butter, mint, pecorino, charred lemon</div>
+      </div>
+      <div class="mi-price">$24</div>
+    </div>
+    <div class="menu-item reveal">
+      <div>
+        <div class="mi-name">Wood-Fired Rainbow Trout</div>
+        <div class="mi-desc">Fingerling potatoes, capers, herb salsa verde</div>
+      </div>
+      <div class="mi-price">$32</div>
+    </div>
+    <div class="menu-item reveal">
+      <div>
+        <div class="mi-name">Dry-Aged Ribeye 14oz</div>
+        <div class="mi-desc">Bone marrow butter, roasted garlic, watercress</div>
+      </div>
+      <div class="mi-price">$48</div>
+    </div>
+    <div class="menu-item reveal">
+      <div>
+        <div class="mi-name">Foraged Mushroom Risotto</div>
+        <div class="mi-desc">Truffle oil, aged parmesan, crispy shallots</div>
+      </div>
+      <div class="mi-price">$26</div>
+    </div>
+    <div class="menu-item reveal">
+      <div>
+        <div class="mi-name">Buttermilk Panna Cotta</div>
+        <div class="mi-desc">Rhubarb compote, pistachio, honeycomb</div>
+      </div>
+      <div class="mi-price">$14</div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="gallery-row reveal">
+    <div class="gallery-item"></div>
+    <div class="gallery-item"></div>
+    <div class="gallery-item"></div>
+  </div>
+</section>
+
+<section class="reserve-cta" id="reserve">
+  <div class="inner">
+    <h2 class="reveal">Reserve Your <em>Experience</em></h2>
+    <p class="reveal">Join us for an evening of thoughtful food, warm hospitality, and the flavors of Texas reimagined.</p>
+    <a href="#" class="btn-fill reveal">Book a Table</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Ember <em>&</em> Vine</div>
+  <div class="footer-info">
+    412 Commerce Street, Dallas, TX 75202<br>
+    <a href="#">(214) 555-0192</a> · Open Tue–Sun, 5–10 PM
+  </div>
+</footer>
+
+<script>
+  window.addEventListener('scroll', () => {
+    document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 60);
+  });
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }});
+  }, { threshold: 0.15 });
+  reveals.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
